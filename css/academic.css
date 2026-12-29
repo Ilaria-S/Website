@@ -1,0 +1,170 @@
+/* Small additions to the template. Fonts, spacing and page margins
+   all come from layout.css, typography.css and utilities.css. */
+
+/* Top bar: name on the left, links on the right */
+.navbar {
+  background-color: white;
+  gap: 12px 32px;
+  z-index: 10;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-left: auto;
+}
+
+.nav-links a {
+  color: black;
+  text-decoration: none;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] { text-decoration: underline; }
+
+/* Not clickable yet */
+.nav-links span {
+  position: relative;
+  color: #6b6b6b;
+  cursor: default;
+}
+
+/* "Coming soon" label on hover (or tap, or keyboard focus) */
+.nav-links span::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 10px;
+  border-radius: 50px;
+  background: #141414;
+  color: white;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 150ms ease-in-out;
+}
+
+.nav-links span:hover::after,
+.nav-links span:focus::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav-links span:focus { outline: none; }
+
+h1, h2 { margin: 0; }
+
+.body-text a { color: black; }
+
+/* Homepage: photo and icons on the left, bio on the right */
+#portfolio-header { display: flow-root; }
+
+#portfolio-header-image-container {
+  float: left;
+  width: 240px;
+  gap: 16px;
+}
+
+#portfolio-header-text-container {
+  display: block;
+  margin-left: 288px;
+}
+
+.portfolio-header-image { display: block; }
+
+.profile-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.profile-links a { display: flex; }
+
+.profile-links .footer-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Lines the top of the heading's letters up with the top of the photo */
+.main-title {
+  line-height: 1;
+  margin: -0.15em 0 24px;
+}
+
+/* Publications and CV: same spacing as the bio (24px after the title and
+   between paragraphs), with more room between sections */
+#main-content { gap: 0; }
+
+.about-section-content { gap: 24px; }
+
+#about-section + .project-details-content { margin-top: 48px; }
+
+/* Same text weight on every page (the template default is 500) */
+#main-content .body-text { font-weight: 400; }
+
+#portfolio-header-text-container .body-text + .body-text { margin-top: 24px; }
+
+/* CV pages */
+.cv-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cv-pages img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #ddd;
+}
+
+/* Full-width windows: photo and icons centered vertically against all the text */
+@media only screen and (min-width: 1001px) {
+  /* Fixed content width, so text doesn't re-wrap (and move the photo) on resize */
+  #main-content {
+    width: 890px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #portfolio-header {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+  }
+  #portfolio-header-image-container { flex: 0 0 240px; }
+  #portfolio-header-text-container { flex: 1 1 0; min-width: 0; margin-left: 0; }
+}
+
+/* Small windows: heading and first two sentences beside the photo, starting at
+   its middle (padding-top = half the photo height), the rest below */
+@media only screen and (max-width: 1000px) {
+  #portfolio-header-image-container { margin: 0 32px 24px 0; }
+  #portfolio-header-text-container { margin-left: 0; }
+  #portfolio-header .main-title,
+  .bio-intro { display: flow-root; }
+  #portfolio-header .main-title { padding-top: 150px; }
+  .bio-rest { display: block; clear: both; }
+}
+
+/* Phones */
+@media only screen and (max-width: 600px) {
+  .navbar { flex-wrap: wrap; }
+  .nav-links { width: 100%; gap: 8px 14px; font-size: 14px; }
+  #portfolio-header-image-container {
+    width: min(150px, 42vw);
+    gap: 12px;
+    margin: 0 16px 20px 0;
+  }
+  .profile-links { justify-content: space-between; gap: 0; }
+  .main-title { font-size: 25px; }
+  #portfolio-header .main-title {
+    margin-bottom: 12px;
+    padding-top: calc(min(150px, 42vw) * 0.625);
+  }
+  .bio-rest { padding-top: 12px; }
+}
