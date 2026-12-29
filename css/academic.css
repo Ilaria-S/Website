@@ -151,8 +151,10 @@ h1, h2 { margin: 0; }
   .bio-rest { display: block; clear: both; }
 }
 
-/* Phones */
+/* Phones held upright: heading level with the top of the photo, and more space
+   under the top bar */
 @media only screen and (max-width: 600px) {
+  #main-content { margin-top: 165px; }
   .navbar { flex-wrap: wrap; }
   .nav-links { width: 100%; gap: 8px 14px; font-size: 14px; }
   #portfolio-header-image-container {
@@ -164,7 +166,7 @@ h1, h2 { margin: 0; }
   .main-title { font-size: 25px; }
   #portfolio-header .main-title {
     margin-bottom: 12px;
-    padding-top: calc(min(150px, 42vw) * 0.625);
+    padding-top: 0;
   }
   .bio-rest { padding-top: 12px; }
 }
