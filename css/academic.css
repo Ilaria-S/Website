@@ -101,7 +101,8 @@ h1, h2 { margin: 0; }
 
 .about-section-content { gap: 24px; }
 
-#about-section + .project-details-content { margin-top: 48px; }
+#about-section + .project-details-content,
+.project-details-content + #about-section { margin-top: 48px; }
 
 /* Same text weight on every page (the template default is 500) */
 #main-content .body-text { font-weight: 400; }
